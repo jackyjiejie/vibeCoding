@@ -1,0 +1,24 @@
+{
+  "name": "youdao-local-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地只读查看器：用官方 MCP API Key 浏览、搜索和阅读个人有道云笔记",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "test": "npm run test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "playwright": "^1.66.0"
+  }
+}
